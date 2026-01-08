@@ -1,0 +1,122 @@
+﻿@using CadastroPedidos.Application.Dtos
+@model AtualizaPedidosDto
+
+<!-- Estilo centralizado e moderno -->
+<style>
+    body {
+        background: #f0f2f5; /* fundo suave */
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-card {
+        background: #fff;
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: center;
+    }
+
+        .btn-group .btn {
+            min-width: 120px;
+        }
+
+    .input-group-text {
+        background-color: #e9ecef;
+    }
+
+    .status-btn i {
+        font-size: 1.5rem;
+    }
+</style>
+
+<div class="form-card">
+    <h2>Editar Pedido</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var erro in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@erro.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Sucesso"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="EditarPedido" asp-controller="Pedido" method="post" class="needs-validation" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="PedidoId" />
+
+        <div class="row g-3">
+            <!-- Descrição do Pedido -->
+            <div class="col-md-12">
+                <label asp-for="DescricaoPedido" class="form-label">Descrição do Pedido</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                    <input asp-for="DescricaoPedido" class="form-control" placeholder="Digite a descrição do pedido" />
+                </div>
+                <span asp-validation-for="DescricaoPedido" class="text-danger"></span>
+            </div>
+
+            <!-- Status do Pedido -->
+            <div class="col-md-4">
+                <label class="form-label">Status do Pedido</label>
+                <div class="input-group">
+                    <button type="button" class="btn btn-outline-secondary w-100 status-btn" onclick="toggleAtivo()">
+                        <i id="iconAtivo" class="fa @(Model.StatusPedido ? "fa-check-circle text-success" : "fa-times-circle text-danger")"></i>
+                    </button>
+                </div>
+                <input type="hidden" asp-for="StatusPedido" />
+            </div>
+        </div>
+
+        <!-- Botões centralizados -->
+        <div class="mt-4 btn-group">
+            <button type="submit" class="btn btn-success me-2">
+                <i class="bi bi-check-circle"></i> Salvar
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Voltar
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleAtivo() {
+            const input = document.querySelector('input[name="StatusPedido"]');
+            input.value = input.value === 'True' ? 'False' : 'True';
+
+            const icon = document.getElementById('iconAtivo');
+            if(input.value === 'True') {
+                icon.classList.remove('fa-times-circle', 'text-danger');
+                icon.classList.add('fa-check-circle', 'text-success');
+            } else {
+                icon.classList.remove('fa-check-circle', 'text-success');
+                icon.classList.add('fa-times-circle', 'text-danger');
+            }
+        }
+    </script>
+}

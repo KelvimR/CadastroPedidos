@@ -1,0 +1,97 @@
+﻿@using CadastroPedidos.Application.Dtos
+@model InsereClientesDto
+
+<!-- Estilo centralizado e moderno -->
+<style>
+    body {
+        background: #f0f2f5; /* fundo suave */
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-card {
+        background: #fff;
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: center;
+    }
+
+        .btn-group .btn {
+            min-width: 120px;
+        }
+
+    .input-group-text {
+        background-color: #e9ecef;
+    }
+</style>
+
+<div class="form-card">
+    <h2>Novo Cliente</h2>
+
+    <form asp-action="IncluirCliente" asp-controller="Cliente" method="post" class="needs-validation" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+            <!-- CPF -->
+            <div class="col-md-4">
+                <label asp-for="Cpf" class="form-label">CPF</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-credit-card-2-front"></i></span>
+                    <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" />
+                </div>
+                <span asp-validation-for="Cpf" class="text-danger"></span>
+            </div>
+
+            <!-- Nome -->
+            <div class="col-md-8">
+                <label asp-for="Nome" class="form-label">Nome</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                    <input asp-for="Nome" class="form-control" placeholder="Digite o nome completo" />
+                </div>
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                    <input asp-for="Email" class="form-control" placeholder="exemplo@dominio.com" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botões centralizados -->
+        <div class="mt-4 btn-group">
+            <button type="submit" class="btn btn-success me-2">
+                <i class="bi bi-check-circle"></i> Salvar
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Voltar
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('[asp-for="Cpf"]').mask('000.000.000-00');
+        });
+    </script>
+}

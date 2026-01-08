@@ -1,0 +1,123 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    body {
+        background: #f0f2f5; /* fundo uniforme */
+        font-family: 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        padding: 60px 20px 20px 20px; /* espaço do topo para o menu */
+    }
+
+    .home-card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        max-width: 700px;
+        margin: 0 auto; /* centraliza horizontalmente */
+        text-align: center;
+    }
+
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    p {
+        color: #555;
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .home-links a {
+        display: inline-block;
+        margin: 10px 10px 0 0;
+        text-decoration: none;
+        color: #fff;
+        background-color: #0d6efd;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+        .home-links a:hover {
+            background-color: #084298;
+        }
+</style>
+
+<div class="home-card">
+    <h1>Bem-vindo ao Sistema de Pedidos</h1>
+    <p>
+        Este projeto foi desenvolvido como um exemplo prático de um sistema de cadastro de clientes e pedidos.
+        Ele permite gerenciar clientes, criar pedidos, acompanhar status e demonstra habilidades em ASP.NET Core e Entity Framework, aplicando boas práticas de desenvolvimento.
+        Durante a criação do front-end, enfrentei alguns desafios, mas com revisões e ajustes consegui finalizar um layout funcional e agradável.
+        Para estilização e solução de alguns problemas, utilizei IA (ChatGPT) como auxílio, garantindo um projeto mais customizado e visualmente atrativo.
+    </p>
+
+    <div class="home-links">
+        <a href="https://github.com/KelvimR" target="_blank" class="link-card github">
+            <i class="bi bi-github"></i> GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/kelvim-rodrigues-dev" target="_blank" class="link-card linkedin">
+            <i class="bi bi-linkedin"></i> LinkedIn
+        </a>
+    </div>
+</div>
+
+<!-- Estilos -->
+<style>
+    .home-card {
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 30px 25px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+    }
+
+        .home-card h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .home-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+    .home-links {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .link-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        color: #fff;
+    }
+
+        /* GitHub */
+        .link-card.github {
+            background-color: #333;
+        }
+
+            .link-card.github:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            }
+
+    /* LinkedIn */
+    .link-card

@@ -1,0 +1,80 @@
+﻿@using CadastroPedidos.Application.Dtos
+@model InserePedidosDto
+
+<!-- Estilo centralizado e moderno -->
+<style>
+    body {
+        background: #f0f2f5; /* fundo suave */
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-card {
+        background: #fff;
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: center;
+    }
+
+        .btn-group .btn {
+            min-width: 120px;
+        }
+
+    .input-group-text {
+        background-color: #e9ecef;
+    }
+</style>
+
+<div class="form-card">
+    <h2>Novo Pedido</h2>
+
+    <form asp-action="IncluirPedido" asp-controller="Pedido" method="post" class="needs-validation" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+            <!-- Cliente -->
+            <div class="col-md-12">
+                <label asp-for="ClienteId" class="form-label">Cliente</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                    <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClientesAtivos">
+                        <option value="">-- Selecione um cliente ativo --</option>
+                    </select>
+                </div>
+                <span asp-validation-for="ClienteId" class="text-danger"></span>
+            </div>
+
+            <!-- Descrição do Pedido -->
+            <div class="col-md-12">
+                <label asp-for="DescricaoPedido" class="form-label">Descrição do Pedido</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                    <input asp-for="DescricaoPedido" class="form-control" placeholder="Digite a descrição do pedido" />
+                </div>
+                <span asp-validation-for="DescricaoPedido" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botões centralizados -->
+        <div class="mt-4 btn-group">
+            <button type="submit" class="btn btn-success me-2">
+                <i class="bi bi-check-circle"></i> Salvar
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Voltar
+            </a>
+        </div>
+    </form>
+</div>

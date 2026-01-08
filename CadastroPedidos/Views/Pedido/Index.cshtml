@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Pedidos";
+}
+
+@model IEnumerable<Pedido>
+
+<!-- Estilo moderno -->
+<style>
+    body {
+        background: #f0f2f5; /* fundo suave */
+        font-family: 'Segoe UI', sans-serif;
+        padding: 30px 0;
+    }
+
+    .card-lista {
+        background: #fff;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: 0.2s;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 8px;
+    }
+
+    .btn-icon + .btn-icon {
+        margin-left: 5px; /* espaço entre os botões */
+    }
+
+    .btn-primary {
+        min-width: auto; /* remove largura fixa */
+        padding: 6px 12px; /* deixa compacto */
+        font-size: 0.9rem;
+    }
+
+
+    .table thead th {
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .status-icon i {
+        font-size: 1.3rem;
+    }
+</style>
+
+<div class="card-lista">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pedidos</h2>
+        <a asp-action="IncluirPedido" class="btn btn-primary btn-sm d-flex align-items-center">
+            <i class="bi bi-plus-circle me-1"></i> Novo Pedido
+        </a>
+    </div>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Sucesso"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted text-center">Nenhum pedido cadastrado.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Descrição</th>
+                        <th class="text-center">Status do Pedido</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var pedido in Model)
+                    {
+                        <tr>
+                            <td>@pedido.Cliente.Nome</td>
+                            <td>@pedido.DescricaoPedido</td>
+                            <td class="text-center status-icon">
+                                <i class="fa @(pedido.StatusPedido ? "fa-check-circle text-success" : "fa-times-circle text-danger")"></i>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex">
+                                    <!-- EDITAR -->
+                                    <a asp-action="EditarPedido"
+                                       asp-route-id="@pedido.PedidoId"
+                                       class="btn btn-sm btn-outline-primary btn-icon"
+                                       data-bs-toggle="tooltip"
+                                       data-bs-placement="top"
+                                       title="Editar pedido">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <!-- DELETAR -->
+                                    <form asp-action="DeletarPedido"
+                                          asp-route-id="@pedido.PedidoId"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger btn-icon"
+                                                data-bs-toggle="tooltip"
+                                                title="Excluir pedido">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

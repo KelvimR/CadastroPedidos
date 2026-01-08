@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Clientes";
+}
+
+@model IEnumerable<Cliente>
+
+<style>
+    body {
+        background: linear-gradient(to right, #f0f2f5, #d9e2ec);
+        min-height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        padding: 50px 0;
+    }
+
+    .card-cliente {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        padding: 30px;
+        margin: auto;
+        max-width: 900px;
+    }
+
+    .table thead th {
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: 0.2s;
+    }
+
+    h2 {
+        color: #333333;
+    }
+
+    /* Botões com mesmo tamanho e alinhamento */
+    .btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0; /* remove padding interno padrão */
+    }
+
+    .actions-cell {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px; /* espaçamento entre os botões */
+    }
+</style>
+
+<div class="card-cliente">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Clientes</h2>
+        <a asp-action="IncluirCliente" class="btn btn-primary d-flex align-items-center gap-1 px-3 py-2"
+           style="box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 0.9rem; transition: 0.2s;">
+            <i class="bi bi-plus-circle"></i>
+            Novo Cliente
+        </a>
+    </div>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Sucesso"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted text-center">Nenhum cliente cadastrado.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th class="text-center">Ativo</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cliente in Model)
+                    {
+                        <tr>
+                            <td>@cliente.Nome</td>
+                            <td>@cliente.Email</td>
+                            <td class="text-center">
+                                <i class="fa @(cliente.Ativo ? "fa-check-circle text-success" : "fa-times-circle text-danger") fa-lg"></i>
+                            </td>
+                            <td class="actions-cell">
+                                <!-- EDITAR -->
+                                <a asp-action="EditarCliente"
+                                   asp-route-id="@cliente.ClienteId"
+                                   class="btn btn-sm btn-outline-primary btn-icon"
+                                   data-bs-toggle="tooltip"
+                                   data-bs-placement="top"
+                                   title="Editar cliente">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <!-- DELETAR -->
+                                <form asp-action="DeletarCliente"
+                                      asp-route-id="@cliente.ClienteId"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger btn-icon"
+                                            data-bs-toggle="tooltip"
+                                            title="Excluir cliente">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+        </div>
+    }
+</div>
